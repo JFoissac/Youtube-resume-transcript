@@ -14,7 +14,7 @@ tests: "Aucun test automatisé ; npm run lint (ESLint)"
 branche_courante: paste-auto
 owner: JF
 statut: dormant
-last_reviewed: 2026-09-19
+last_reviewed: 2026-11-19
 ---
 
 # FICHE — YT-resume-extension
@@ -25,9 +25,10 @@ Elle évite de recopier à la main un transcript ou de chercher un service tiers
 Public visé : usage strictement personnel du porteur.
 
 ## 2. État actuel
-Dernier commit : **2025-02-07** (`feat: test paste top openai` sur la branche `paste-auto`) — soit **~19 mois** au 2026-09-19 : projet **dormant, proche de l'abandon**.
+Dernier commit de **code** : **2025-02-07** (`feat: test paste top openai` sur la branche `paste-auto`) ; seuls deux commits de documentation ont suivi le 2026-09-19 (dernier `bf69d97`) — soit **~21 mois** sans code au 2026-11-19 : projet **dormant, proche de l'abandon**.
+- **Revue du 2026-11-19** — fiche relue contre le code au commit `bf69d97` (`paste-auto`, arbre sale (1 fichier : `src/logs.ts`)). Correction : le dernier commit n'est plus celui du 2025-02-07 mais un commit de docs du 2026-09-19 ; la distance sans code passe à ~21 mois. Aucun autre écart : `public/manifest.json` porte bien `activeTab, scripting, clipboardWrite, tabs` et les quatre hôtes, `src/background.ts` ne traite toujours que `chat.openai.com` et `claude.ai` (DeepSeek non câblé), `dist.pem` et `dist.crx` restent versionnés ; `develop` porte `5792013` (2025-02-07), `main` le commit initial. Service : aucun (extension cliente) ; rien n'a été construit ni chargé.
 - Marche (au dernier commit) : injection d'un bouton sur les pages `youtube.com/watch`, récupération de la transcription via `youtube-transcript` (langue par défaut `fr`, repli automatique sur une autre langue), copie dans le presse-papiers, redirection vers l'IA choisie, notifications visuelles, page de logs (`logs.html`), popup React.
-- En chantier : `src/logs.ts` **modifié non commité** (34 insertions / 34 suppressions — reformatage apparent) ; la branche `paste-auto` n'est **pas fusionnée** dans `develop` ni `main`, où seul le commit initial du 2025-02-02 existe.
+- En chantier : `src/logs.ts` **modifié non commité** (34 insertions / 34 suppressions — reformatage apparent) ; la branche `paste-auto` n'est **pas fusionnée** dans `develop` (qui s'arrête à `5792013`, 2025-02-07) ni dans `main` (commit initial `8c231a7`, 2025-02-02).
 - À VENIR : rien. Le connecteur DeepSeek est déclaré dans la config UI (`AI_MODELS.DEEPSEEK`) mais **aucun branchement** correspondant dans `background.ts` (seuls `chat.openai.com` et `claude.ai` y sont traités) → à ne pas présenter comme fonctionnel.
 - Implication : **candidat à l'archivage** (voire à la suppression du dépôt) — un an et demi sans mouvement, aucune publication sur le Chrome Web Store identifiée, aucun utilisateur autre que le porteur. Aucune suppression n'est faite ici : décision à prendre par le porteur. Avant archivage, trois choses à trancher : le sort de `dist.pem` versionné, la fusion éventuelle de `paste-auto`, et le `src/logs.ts` non commité.
 
